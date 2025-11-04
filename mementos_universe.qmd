@@ -1,0 +1,135 @@
+# Planet Mementos Universe
+```{r}
+# --- 1. Atomic Types ---
+# Numeric variables
+population_density <- 62.3       # inhabitants per km²
+average_temperature <- 18.4      # °C
+gravity <- 10.1                  # m/s²
+water_coverage <- 54.2           # % of planet covered by water
+
+# Integer variables
+number_of_moons <- 3
+major_cities <- 6
+mountain_ranges <- 4
+
+# Logical variables
+has_intelligent_life <- TRUE
+has_rings <- FALSE
+
+# Character variables
+planet_name <- "Mementos"
+galaxy_region <- "Centauri Cluster"
+planet_type <- "Terrestrial"
+
+# Description
+cat("Planet", planet_name, "is a", planet_type, "located in the", galaxy_region,
+    ". It has", number_of_moons, "moons and", major_cities, "major cities.",
+    "Intelligent life present:", has_intelligent_life, "| Rings:", has_rings,
+    "\n\n")
+
+# --- 2. Vectors ---
+# Combine all numeric/integer values
+numeric_vector <- c(population_density, average_temperature, gravity, water_coverage,
+                    number_of_moons, major_cities, mountain_ranges)
+
+# Sequence vector: 20 to 100 by 10
+sequence_vector <- seq(20, 100, by = 10)
+
+# Logical vector of 10 random TRUE/FALSE values
+set.seed(42)
+logical_vector <- sample(c(TRUE, FALSE), size = 10, replace = TRUE)
+
+# Display vectors
+cat("Numeric vector:\n"); print(numeric_vector)
+cat("\nSequence vector:\n"); print(sequence_vector)
+cat("\nLogical vector:\n"); print(logical_vector)
+cat("\n\n")
+
+# --- 3. Matrix ---
+# 3x3 matrix of random integers between -50 and 50
+set.seed(10)
+mementos_matrix <- matrix(sample(-50:50, 9, replace = TRUE), nrow = 3, ncol = 3,
+                          dimnames = list(
+                            c("City_Mirage", "City_Ventara", "City_Novalis"),
+                            c("Temperature", "Elevation", "Pollution_Index")
+                          ))
+
+# Row and column means
+row_avg <- rowMeans(mementos_matrix)
+col_avg <- colMeans(mementos_matrix)
+
+# Display matrix
+cat("Mementos Matrix:\n")
+print(mementos_matrix)
+cat("\nRow Means:\n"); print(row_avg)
+cat("\nColumn Means:\n"); print(col_avg)
+cat("\n\n")
+
+# --- 4. List ---
+mementos_universe <- list(
+  # Atomic types
+  population_density = population_density,
+  average_temperature = average_temperature,
+  gravity = gravity,
+  water_coverage = water_coverage,
+  number_of_moons = number_of_moons,
+  major_cities = major_cities,
+  mountain_ranges = mountain_ranges,
+  has_intelligent_life = has_intelligent_life,
+  has_rings = has_rings,
+  planet_name = planet_name,
+  galaxy_region = galaxy_region,
+  planet_type = planet_type,
+  
+  # Vectors
+  numeric_vector = numeric_vector,
+  sequence_vector = sequence_vector,
+  logical_vector = logical_vector,
+  
+  # Matrix
+  matrix = mementos_matrix,
+  
+  # Description
+  description = "Mementos is a calm terrestrial planet in the Centauri Cluster with intelligent life, moderate climate, and a rich history of exploration."
+)
+
+cat("Universe List Structure:\n")
+str(mementos_universe)
+cat("\n\n")
+
+# --- 5. Factor ---
+tech_levels <- factor(c("low", "medium", "high", "low", "medium", "high", "medium"),
+                      levels = c("low", "medium", "high"))
+
+cat("Technology Levels:\n")
+print(table(tech_levels))
+cat("\n\n")
+
+# --- 6. Data Frame ---
+species_df <- data.frame(
+  species_name = c("Miral", "Ventari", "Noval", "Krynn", "Zelph", "Orin"),
+  avg_height_m = c(2.0, 1.6, 2.3, 1.9, 1.2, 2.5),
+  is_bipedal = c(TRUE, TRUE, FALSE, TRUE, FALSE, FALSE),
+  tech_level = factor(c("medium", "high", "low", "high", "low", "medium"),
+                      levels = c("low", "medium", "high"))
+)
+
+# Rename columns
+colnames(species_df) <- c("Name", "Height_m", "Bipedal", "Tech_Level")
+
+# Add derived column
+species_df$Is_Tall <- species_df$Height_m > 2
+
+# Display structure and summary
+cat("Species Data Frame Structure:\n")
+str(species_df)
+cat("\nSummary:\n")
+print(summary(species_df))
+cat("\nFinal Data Frame:\n")
+print(species_df)
+```
+
+
+
+
+
