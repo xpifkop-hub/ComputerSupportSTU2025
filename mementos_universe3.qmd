@@ -1,0 +1,512 @@
+# Planet Mementos Universe
+```{r}
+# --- 1. Atomic Types ---
+# Numeric variables
+population_density <- 62.3       # inhabitants per km²
+average_temperature <- 18.4      # °C
+gravity <- 10.1                  # m/s²
+water_coverage <- 54.2           # % of planet covered by water
+
+# Integer variables
+number_of_moons <- 3
+major_cities <- 6
+mountain_ranges <- 4
+
+# Logical variables
+has_intelligent_life <- TRUE
+has_rings <- FALSE
+
+# Character variables
+planet_name <- "Mementos"
+galaxy_region <- "Centauri Cluster"
+planet_type <- "Terrestrial"
+
+# Description
+cat("Planet", planet_name, "is a", planet_type, "located in the", galaxy_region,
+    ". It has", number_of_moons, "moons and", major_cities, "major cities.",
+    "Intelligent life present:", has_intelligent_life, "| Rings:", has_rings,
+    "\n\n")
+
+# --- 2. Vectors ---
+# Combine all numeric/integer values
+numeric_vector <- c(population_density, average_temperature, gravity, water_coverage,
+                    number_of_moons, major_cities, mountain_ranges)
+
+# Sequence vector: 20 to 100 by 10
+sequence_vector <- seq(20, 100, by = 10)
+
+# Logical vector of 10 random TRUE/FALSE values
+set.seed(42)
+logical_vector <- sample(c(TRUE, FALSE), size = 10, replace = TRUE)
+
+# Display vectors
+cat("Numeric vector:\n"); print(numeric_vector)
+cat("\nSequence vector:\n"); print(sequence_vector)
+cat("\nLogical vector:\n"); print(logical_vector)
+cat("\n\n")
+
+# --- 3. Matrix ---
+# 3x3 matrix of random integers between -50 and 50
+set.seed(10)
+mementos_matrix <- matrix(sample(-50:50, 9, replace = TRUE), nrow = 3, ncol = 3,
+                          dimnames = list(
+                            c("City_Mirage", "City_Ventara", "City_Novalis"),
+                            c("Temperature", "Elevation", "Pollution_Index")
+                          ))
+
+# Row and column means
+row_avg <- rowMeans(mementos_matrix)
+col_avg <- colMeans(mementos_matrix)
+
+# Display matrix
+cat("Mementos Matrix:\n")
+print(mementos_matrix)
+cat("\nRow Means:\n"); print(row_avg)
+cat("\nColumn Means:\n"); print(col_avg)
+cat("\n\n")
+
+# --- 4. List ---
+mementos_universe <- list(
+  # Atomic types
+  population_density = population_density,
+  average_temperature = average_temperature,
+  gravity = gravity,
+  water_coverage = water_coverage,
+  number_of_moons = number_of_moons,
+  major_cities = major_cities,
+  mountain_ranges = mountain_ranges,
+  has_intelligent_life = has_intelligent_life,
+  has_rings = has_rings,
+  planet_name = planet_name,
+  galaxy_region = galaxy_region,
+  planet_type = planet_type,
+  
+  # Vectors
+  numeric_vector = numeric_vector,
+  sequence_vector = sequence_vector,
+  logical_vector = logical_vector,
+  
+  # Matrix
+  matrix = mementos_matrix,
+  
+  # Description
+  description = "Mementos is a calm terrestrial planet in the Centauri Cluster with intelligent life, moderate climate, and a rich history of exploration."
+)
+
+cat("Universe List Structure:\n")
+str(mementos_universe)
+cat("\n\n")
+
+# --- 5. Factor ---
+tech_levels <- factor(c("low", "medium", "high", "low", "medium", "high", "medium"),
+                      levels = c("low", "medium", "high"))
+
+cat("Technology Levels:\n")
+print(table(tech_levels))
+cat("\n\n")
+
+# --- 6. Data Frame ---
+species_df <- data.frame(
+  species_name = c("Miral", "Ventari", "Noval", "Krynn", "Zelph", "Orin"),
+  avg_height_m = c(2.0, 1.6, 2.3, 1.9, 1.2, 2.5),
+  is_bipedal = c(TRUE, TRUE, FALSE, TRUE, FALSE, FALSE),
+  tech_level = factor(c("medium", "high", "low", "high", "low", "medium"),
+                      levels = c("low", "medium", "high"))
+)
+
+# Rename columns
+colnames(species_df) <- c("Name", "Height_m", "Bipedal", "Tech_Level")
+
+# Add derived column
+species_df$Is_Tall <- species_df$Height_m > 2
+
+# Display structure and summary
+cat("Species Data Frame Structure:\n")
+str(species_df)
+cat("\nSummary:\n")
+print(summary(species_df))
+cat("\nFinal Data Frame:\n")
+print(species_df)
+```
+```{r}
+# Task 2: Subsetting & Missing Data
+# Planet Mementos
+
+### 2.1. Querying Vectors -----------------------------------
+
+# 2.1.1. From the Sequence vector
+cat("3rd element of sequence vector:\n")
+print(sequence_vector[3])
+
+cat("\nElements 2 through 5:\n")
+print(sequence_vector[2:5])
+
+cat("\nValues greater than 50:\n")
+print(sequence_vector[sequence_vector > 50])
+
+# 2.1.2. From the Logical vector
+cat("\nOnly TRUE values:\n")
+print(logical_vector[logical_vector])
+
+cat("\nIndices of TRUE values:\n")
+print(which(logical_vector))
+
+### 2.2. Querying the Universe List --------------------------
+
+# Description string
+cat("\nDescription of universe:\n")
+print(mementos_universe$description)
+
+# Access 3x3 matrix
+cat("\nMementos Matrix:\n")
+print(mementos_universe[["matrix"]])
+
+# Access 2nd element from sequence_vector inside list
+cat("\nSecond element from sequence vector inside list:\n")
+print(mementos_universe$sequence_vector[2])
+
+### 2.3. Investigating Data Frame ----------------------------
+
+# Print first 3 rows
+cat("\nFirst 3 rows of species_df:\n")
+print(head(species_df, 3))
+
+# Value from 4th row, 1st column
+cat("\nValue from 4th row, 1st column:\n")
+print(species_df[4, 1])
+
+# Column with logical values (Is_Tall)
+cat("\nLogical column (Is_Tall):\n")
+print(species_df$Is_Tall)
+
+# Logical subsetting — select only tall species
+df_subset <- species_df[species_df$Is_Tall == TRUE, ]
+cat("\nSubset: Tall species only:\n")
+print(df_subset)
+
+# %in% subsetting — select medium and high tech levels
+df_subset_2 <- species_df[species_df$Tech_Level %in% c("medium", "high"), ]
+cat("\nSubset: Medium and high tech species:\n")
+print(df_subset_2)
+
+### 2.4. Handling Missing Data (NA) --------------------------
+
+# Create corrupted copy
+df_corrupted <- species_df
+df_corrupted[2, 2] <- NA  # Missing height
+df_corrupted[5, 3] <- NA  # Missing logical value
+df_corrupted[6, 4] <- NA  # Missing factor value
+
+cat("\nCorrupted Data Frame:\n")
+print(df_corrupted)
+
+# Find missing data
+cat("\nTotal missing values:\n")
+print(sum(is.na(df_corrupted)))
+
+cat("\nMissing values by column:\n")
+print(colSums(is.na(df_corrupted)))
+
+# Calculate mean height (with and without NAs)
+cat("\nMean height (with NA):\n")
+print(mean(df_corrupted$Height_m, na.rm = FALSE))
+
+cat("\nMean height (ignoring NA):\n")
+print(mean(df_corrupted$Height_m, na.rm = TRUE))
+
+# Remove rows with NAs
+df_clean <- na.omit(df_corrupted)
+cat("\nCleaned Data Frame (no missing values):\n")
+print(df_clean)
+
+### 2.5. Bonus Challenge ------------------------------------
+
+# Find tallest species
+tallest_index <- which.max(species_df$Height_m)
+cat("\nIndex of tallest species:", tallest_index, "\n")
+cat("\nTallest species:\n")
+print(species_df[tallest_index, ])
+
+# Find shortest species
+shortest_index <- which.min(species_df$Height_m)
+cat("\nIndex of shortest species:", shortest_index, "\n")
+cat("\nShortest species:\n")
+print(species_df[shortest_index, ])
+##############################################
+# Task 2: Subsetting & Missing Data
+# Planet Mementos
+##############################################
+
+### 2.1. Querying Vectors -----------------------------------
+
+# 2.1.1. From the Sequence vector
+cat("3rd element of sequence vector:\n")
+print(sequence_vector[3])
+
+cat("\nElements 2 through 5:\n")
+print(sequence_vector[2:5])
+
+cat("\nValues greater than 50:\n")
+print(sequence_vector[sequence_vector > 50])
+
+# 2.1.2. From the Logical vector
+cat("\nOnly TRUE values:\n")
+print(logical_vector[logical_vector])
+
+cat("\nIndices of TRUE values:\n")
+print(which(logical_vector))
+
+### 2.2. Querying the Universe List --------------------------
+
+# Description string
+cat("\nDescription of universe:\n")
+print(mementos_universe$description)
+
+# Access 3x3 matrix
+cat("\nMementos Matrix:\n")
+print(mementos_universe[["matrix"]])
+
+# Access 2nd element from sequence_vector inside list
+cat("\nSecond element from sequence vector inside list:\n")
+print(mementos_universe$sequence_vector[2])
+
+### 2.3. Investigating Data Frame ----------------------------
+
+# Print first 3 rows
+cat("\nFirst 3 rows of species_df:\n")
+print(head(species_df, 3))
+
+# Value from 4th row, 1st column
+cat("\nValue from 4th row, 1st column:\n")
+print(species_df[4, 1])
+
+# Column with logical values (Is_Tall)
+cat("\nLogical column (Is_Tall):\n")
+print(species_df$Is_Tall)
+
+# Logical subsetting — select only tall species
+df_subset <- species_df[species_df$Is_Tall == TRUE, ]
+cat("\nSubset: Tall species only:\n")
+print(df_subset)
+
+# %in% subsetting — select medium and high tech levels
+df_subset_2 <- species_df[species_df$Tech_Level %in% c("medium", "high"), ]
+cat("\nSubset: Medium and high tech species:\n")
+print(df_subset_2)
+
+### 2.4. Handling Missing Data (NA) --------------------------
+
+# Create corrupted copy
+df_corrupted <- species_df
+df_corrupted[2, 2] <- NA  # Missing height
+df_corrupted[5, 3] <- NA  # Missing logical value
+df_corrupted[6, 4] <- NA  # Missing factor value
+
+cat("\nCorrupted Data Frame:\n")
+print(df_corrupted)
+
+# Find missing data
+cat("\nTotal missing values:\n")
+print(sum(is.na(df_corrupted)))
+
+cat("\nMissing values by column:\n")
+print(colSums(is.na(df_corrupted)))
+
+# Calculate mean height (with and without NAs)
+cat("\nMean height (with NA):\n")
+print(mean(df_corrupted$Height_m, na.rm = FALSE))
+
+cat("\nMean height (ignoring NA):\n")
+print(mean(df_corrupted$Height_m, na.rm = TRUE))
+
+# Remove rows with NAs
+df_clean <- na.omit(df_corrupted)
+cat("\nCleaned Data Frame (no missing values):\n")
+print(df_clean)
+
+### 2.5. Bonus Challenge ------------------------------------
+
+# Find tallest species
+tallest_index <- which.max(species_df$Height_m)
+cat("\nIndex of tallest species:", tallest_index, "\n")
+cat("\nTallest species:\n")
+print(species_df[tallest_index, ])
+
+# Find shortest species
+shortest_index <- which.min(species_df$Height_m)
+cat("\nIndex of shortest species:", shortest_index, "\n")
+cat("\nShortest species:\n")
+print(species_df[shortest_index, ])
+
+# Task 2: Subsetting & Missing Data
+# Planet Mementos
+
+### 2.1. Querying Vectors -----------------------------------
+
+# 2.1.1. From the Sequence vector
+cat("3rd element of sequence vector:\n")
+print(sequence_vector[3])
+
+cat("\nElements 2 through 5:\n")
+print(sequence_vector[2:5])
+
+cat("\nValues greater than 50:\n")
+print(sequence_vector[sequence_vector > 50])
+
+# 2.1.2. From the Logical vector
+cat("\nOnly TRUE values:\n")
+print(logical_vector[logical_vector])
+
+cat("\nIndices of TRUE values:\n")
+print(which(logical_vector))
+
+### 2.2. Querying the Universe List --------------------------
+
+# Description string
+cat("\nDescription of universe:\n")
+print(mementos_universe$description)
+
+# Access 3x3 matrix
+cat("\nMementos Matrix:\n")
+print(mementos_universe[["matrix"]])
+
+# Access 2nd element from sequence_vector inside list
+cat("\nSecond element from sequence vector inside list:\n")
+print(mementos_universe$sequence_vector[2])
+
+### 2.3. Investigating Data Frame ----------------------------
+
+# Print first 3 rows
+cat("\nFirst 3 rows of species_df:\n")
+print(head(species_df, 3))
+
+# Value from 4th row, 1st column
+cat("\nValue from 4th row, 1st column:\n")
+print(species_df[4, 1])
+
+# Column with logical values (Is_Tall)
+cat("\nLogical column (Is_Tall):\n")
+print(species_df$Is_Tall)
+
+# Logical subsetting — select only tall species
+df_subset <- species_df[species_df$Is_Tall == TRUE, ]
+cat("\nSubset: Tall species only:\n")
+print(df_subset)
+
+# %in% subsetting — select medium and high tech levels
+df_subset_2 <- species_df[species_df$Tech_Level %in% c("medium", "high"), ]
+cat("\nSubset: Medium and high tech species:\n")
+print(df_subset_2)
+
+### 2.4. Handling Missing Data (NA) --------------------------
+
+# Create corrupted copy
+df_corrupted <- species_df
+df_corrupted[2, 2] <- NA  # Missing height
+df_corrupted[5, 3] <- NA  # Missing logical value
+df_corrupted[6, 4] <- NA  # Missing factor value
+
+cat("\nCorrupted Data Frame:\n")
+print(df_corrupted)
+
+# Find missing data
+cat("\nTotal missing values:\n")
+print(sum(is.na(df_corrupted)))
+
+cat("\nMissing values by column:\n")
+print(colSums(is.na(df_corrupted)))
+
+# Calculate mean height (with and without NAs)
+cat("\nMean height (with NA):\n")
+print(mean(df_corrupted$Height_m, na.rm = FALSE))
+
+cat("\nMean height (ignoring NA):\n")
+print(mean(df_corrupted$Height_m, na.rm = TRUE))
+
+# Remove rows with NAs
+df_clean <- na.omit(df_corrupted)
+cat("\nCleaned Data Frame (no missing values):\n")
+print(df_clean)
+
+### 2.5. Bonus Challenge ------------------------------------
+
+# Find tallest species
+tallest_index <- which.max(species_df$Height_m)
+cat("\nIndex of tallest species:", tallest_index, "\n")
+cat("\nTallest species:\n")
+print(species_df[tallest_index, ])
+
+# Find shortest species
+shortest_index <- which.min(species_df$Height_m)
+cat("\nIndex of shortest species:", shortest_index, "\n")
+cat("\nShortest species:\n")
+print(species_df[shortest_index, ])
+```
+```{r}
+
+# TASK 3 – dplyr analysis using housing.csv
+
+# Link Dataset: https://raw.githubusercontent.com/ageron/handson-ml/master/datasets/housing/housing.csv
+
+# install if needed
+# install.packages("dplyr")
+# install.packages("readr")
+
+library(dplyr)
+library(readr)
+
+# Load dataset
+my_real_data <- read_csv("housing.csv")
+
+# Quick look
+glimpse(my_real_data)
+head(my_real_data)
+summary(my_real_data)
+
+
+# QUESTION 1:
+# 10 najdrahších oblastí (median_house_value)
+
+my_real_data %>%
+  select(latitude, longitude, median_house_value) %>%
+  arrange(desc(median_house_value)) %>%
+  head(10)
+
+# QUESTION 2:
+# Priemerná cena domu podľa blízkosti oceánu
+# (ocean_proximity: <1H OCEAN, INLAND, NEAR BAY…)
+
+my_real_data %>%
+  group_by(ocean_proximity) %>%
+  summarise(
+    avg_value = mean(median_house_value, na.rm = TRUE),
+    count = n()
+  ) %>%
+  arrange(desc(avg_value))
+
+# QUESTION 3:
+# Domy s viac ako 5 000 obyvateľmi v bločku
+
+my_real_data %>%
+  filter(population > 5000) %>%
+  select(latitude, longitude, population, median_house_value)
+
+# QUESTION 4:
+# Pridaj nový stĺpec: rooms_per_household
+
+my_real_data %>%
+  mutate(
+    rooms_per_household = total_rooms / households
+  ) %>%
+  select(total_rooms, households, rooms_per_household)
+
+# QUESTION 5:
+# Počet blokov podľa kategórie "ocean_proximity"
+
+my_real_data %>%
+  group_by(ocean_proximity) %>%
+  summarise(count = n()) %>%
+  arrange(desc(count))
+
+```
+
